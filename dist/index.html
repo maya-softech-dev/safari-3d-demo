@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Safari 3D Demo — Into the Wild</title>
+<meta name="theme-color" content="#172318">
+<meta name="description" content="Explore Safari 3D Demo, an interactive safari and zoo concept. Discover African wildlife and plan a day of game drives, forest walks and keeper talks.">
+<link rel="icon" href="assets/safari.svg">
+<link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/savanna.webp" as="image">
+<link rel="preload" href="assets/elephant.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="ticket" viewBox="0 0 24 24"><g transform="rotate(-24 12 12)"><path d="M2 5h20v4.5a2.5 2.5 0 0 0 0 5V19H2v-4.5a2.5 2.5 0 0 0 0-5z"/><path d="M15 5v2m0 4v2m0 4v2"/></g></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="3.5" cy="10" rx="2.4" ry="3.5" transform="rotate(-25 3.5 10)"/><ellipse cx="9" cy="5.5" rx="2.5" ry="3.6"/><ellipse cx="15.5" cy="5.5" rx="2.5" ry="3.6"/><ellipse cx="21" cy="10" rx="2.4" ry="3.5" transform="rotate(25 21 10)"/><path d="M12 10C8 10 2 17 5 21c2 2 4-1 7-1s5 3 7 1c3-4-3-11-7-11Z"/></g></symbol>
+</svg>
+<header>
+ <a href="#explore" class="logo"><img src="assets/safari.svg" alt="" width="58" height="50"><span>Safari<small>3D Demo</small></span></a>
+ <nav id="navigation" aria-label="Main">
+  <a href="#explore" aria-current="location">Explore</a>
+  <a href="#safari">Safari</a>
+  <a href="#animals">Our animals</a>
+  <a href="#experiences">Experiences</a>
+  <a href="#guide">Park guide</a>
+ </nav>
+ <button class="pill plan"><svg><use href="#ticket"/></svg>Plan your visit</button>
+ <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg><use href="#menu"/></svg></button>
+</header>
+<main>
+ <section id="explore" aria-label="Explore Safari 3D Demo">
+  <div class="stage">
+    <div class="landscape"></div>
+    <h1><span>Into the</span> <strong>Wild</strong></h1>
+    <div class="subject">
+      <img class="chosen" src="assets/elephant.webp" alt="An African savanna elephant approaching through sunlit grassland" fetchpriority="high">
+      <img src="assets/lion.webp" alt="A male lion in the last light of day" aria-hidden="true" fetchpriority="low">
+      <img src="assets/zebra.webp" alt="A plains zebra in the evening sun" aria-hidden="true" fetchpriority="low">
+    </div>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="toolbar">
+      <button type="button" class="sound" aria-pressed="false" aria-label="Ambient sound"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+      <a class="scroll" href="#safari" aria-label="Scroll to explore the 3D safari"><span></span><b>Scroll <em>to explore</em></b></a>
+      <div class="select" role="group" aria-label="Choose the featured animal">
+        <button aria-label="Elephant" aria-pressed="true"><span></span></button>
+        <button aria-label="Lion" aria-pressed="false"><span></span></button>
+        <button aria-label="Zebra" aria-pressed="false"><span></span></button>
+      </div>
+    </div>
+  </div>
+ </section>
+
+ <div class="voyage">
+  <div class="world">
+    <canvas id="savanna" aria-hidden="true"></canvas>
+    <div class="haze"></div>
+    <div class="captions">
+     <div class="chapter kit"><div class="eyebrow">Safari garage</div><h2>Built for <br>the bush</h2><p>Scroll to assemble your safari truck.</p></div>
+     <div class="chapter drive"><div class="eyebrow">Game drive</div><h2>On the trail</h2></div>
+     <div class="chapter sprint"><div class="eyebrow">Cheetah &amp; gazelle</div><h2>The chase</h2></div>
+    </div>
+
+  </div>
+  <div class="descent"></div>
+  <section id="safari" aria-label="Interactive 3D safari"></section>
+ <section id="animals">
+  <div class="wrap">
+   <div class="eyebrow"><svg><use href="#paw"/></svg>Field guide</div>
+   <h2>Meet the animals</h2>
+   <div class="gallery">
+    <button class="portrait" aria-haspopup="dialog"><span>African elephant</span><svg><use href="#plus"/></svg></button>
+    <button class="portrait" aria-haspopup="dialog"><span>African lion</span><svg><use href="#plus"/></svg></button>
+    <button class="portrait" aria-haspopup="dialog"><span>Plains zebra</span><svg><use href="#plus"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section id="experiences">
+  <div class="wrap split album">
+   <div class="photo" aria-hidden="true"><div class="active"></div><div></div><div></div></div>
+   <div>
+    <div class="eyebrow">Experiences</div>
+    <h2>A day on safari</h2>
+    <div class="tours">
+     <details name="tour" open><summary>Savanna drive</summary><p>Set out from Safari Gate in an open-sided truck. Your guide will help you spot giraffes above the trees and look for zebra tracks in the dust.</p><div class="time"><svg><use href="#clock"/></svg>9:00 am or 2:00 pm · 60 min</div></details>
+     <details name="tour"><summary>Forest trail</summary><p>Start at the zoo’s Forest Gate and follow the shaded boardwalk at your own pace. Look up for a ringed tail among the branches at Lemur Lookout.</p><div class="time"><svg><use href="#clock"/></svg>9:00 am to 4:00 pm · Allow 45 min</div></details>
+     <details name="tour"><summary>Elephant keeper talk</summary><p>Join a keeper at Waterhole Deck. Watch the herd together and learn how to tell a cooling ear flap from a warning display.</p><div class="time"><svg><use href="#clock"/></svg>11:30 am or 3:30 pm · 20 min</div></details>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="guide">
+  <div class="evening">
+    <div class="camp-title"><div class="eyebrow">End of the drive</div><h2>Base camp</h2></div>
+    <div id="camp" aria-label="Nightfall at base camp"></div>
+   </div>
+  <div class="wrap split">
+   <div>
+    <div class="eyebrow">Park guide</div>
+    <h2>Plan your visit</h2>
+    <p>Build a morning or afternoon itinerary for the safari and zoo.</p>
+    <button class="pill plan"><svg><use href="#ticket"/></svg>Make my plan</button>
+   </div>
+   <div class="faq">
+    <details open><summary>When is the park open?</summary><p>The gates open daily at 9:00 am and close at 5:00 pm. Last entry is at 4:00 pm. Allow around three hours for all three experiences.</p></details>
+    <details><summary>Where do I start?</summary><p>From the main entrance, take the left path for Safari Gate or the right path for the zoo’s Forest Gate. Both routes lead back to the central Waterhole Deck.</p></details>
+    <details><summary>What should I bring?</summary><p>Pack a water bottle, a sun hat and comfortable shoes for the trails. Binoculars are handy for watching wildlife across the savanna.</p></details>
+    <details><summary>Are there step-free routes?</summary><p>The Forest Trail and Waterhole Deck have step-free access. Ask at the entrance about a lift-equipped vehicle for the drive.</p></details>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+<footer><a href="#explore" class="logo"><img src="assets/safari.svg" width="58" height="50" alt=""><span>Safari<small>3D Demo</small></span></a><span>This is a fictional park. Visitor information is illustrative.</span><a href="#explore">Back to top</a></footer>
+<dialog id="profile" aria-labelledby="species">
+ <button class="close" aria-label="Close"><svg><use href="#plus"/></svg></button>
+ <div class="profile-image"></div>
+ <div class="description">
+  <div class="eyebrow">Field guide</div><h2 id="species"></h2><em></em>
+  <p></p><a target="_blank" rel="noopener">Read the species guide</a>
+ </div>
+</dialog>
+<dialog id="planner" aria-labelledby="plan-title">
+ <button class="close" aria-label="Close"><svg><use href="#plus"/></svg></button>
+ <div class="eyebrow">Safari 3D Demo</div>
+ <h2 id="plan-title">Plan your visit</h2>
+ <p>Choose a starting time and the stops you’d like to include.</p>
+ <div class="slots" role="group" aria-label="Choose a start time"><button aria-pressed="true">Morning</button><button aria-pressed="false">Afternoon</button></div>
+ <div id="stops" aria-live="polite"></div>
+ <button class="pill download">Download itinerary</button>
+ <small>This is a sample itinerary for a fictional park.</small>
+</dialog>
+</body></html>
